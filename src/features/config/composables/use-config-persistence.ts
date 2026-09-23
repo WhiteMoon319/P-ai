@@ -304,7 +304,7 @@ export function useConfigPersistence(options: UseConfigPersistenceOptions) {
         allowScreenshot: !!(cfg as AppConfig).deviceControl?.allowScreenshot,
       };
     }
-    options.config.simpleSetupMode = (cfg as { simpleSetupMode?: unknown }).simpleSetupMode !== false;
+    options.config.simpleSetupMode = false;
     options.config.shellWorkspaces = Array.isArray(cfg.shellWorkspaces)
       ? cfg.shellWorkspaces
           .map((v) => ({

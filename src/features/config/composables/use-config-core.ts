@@ -377,7 +377,7 @@ export function useConfigCore(options: UseConfigCoreOptions) {
       ...(options.config.sttAutoSend ? { sttAutoSend: true } : {}),
       terminalShellKind: String(options.config.terminalShellKind ?? ""),
       terminalEnvironment: normalizeTerminalEnvironment(options.config.terminalEnvironment),
-      simpleSetupMode: options.config.simpleSetupMode !== false,
+      simpleSetupMode: false,
       shellWorkspaces: [...(options.config.shellWorkspaces || [])],
       // `cachedTools` is runtime-derived and should not be client-controlled on save.
       mcpServers: (options.config.mcpServers || []).map((item) => ({
@@ -534,7 +534,7 @@ export function useConfigCore(options: UseConfigCoreOptions) {
       sttAutoSend: !!options.config.sttAutoSend,
       terminalShellKind: String(options.config.terminalShellKind ?? ""),
       terminalEnvironment: normalizeTerminalEnvironment(options.config.terminalEnvironment),
-      simpleSetupMode: options.config.simpleSetupMode !== false,
+      simpleSetupMode: false,
       shellWorkspaces: [...(options.config.shellWorkspaces || [])],
       mcpServers: [...(options.config.mcpServers || [])],
       remoteImChannels: [...(options.config.remoteImChannels || [])],
