@@ -389,6 +389,11 @@ export type AppConfig = {
   messageNotificationSoundEnabled: boolean;
   desktopOperationNoticeEnabled: boolean;
   desktopOperateEnabled: boolean;
+  /**
+   * 记录「上次操作的 API 端点」（providerId::modelId）。
+   * 会在点开供应商详情、保存、设人格主模型时被静默改写，是行为记录，
+   * 没有任何运行时消费方——不表示「默认/当前生效的供应商」。
+   */
   selectedApiConfigId: string;
   // Active chat LLM provider config id (kept as legacy key name for storage compatibility).
   expertApiConfigId: string;
