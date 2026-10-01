@@ -2974,6 +2974,7 @@
     "markdownFontScaleHeavy": "粗体",
     "chatBubble": "气泡",
     "chatBubbleBackground": "背景",
+    "chatProcessMessagesFolded": "折叠过程消息",
     "chatBubbleSegmentedMarkdown": "分段",
     "chatBubbleFullTime": "完整时间",
     "chatBubbleMarkdownLayout": "Markdown 布局",
