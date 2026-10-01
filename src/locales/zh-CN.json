@@ -884,7 +884,8 @@
       "terminalEnvironmentTitle": "终端运行环境",
       "terminalEnvironmentLinux": "Linux 域（proot 沙盒）",
       "terminalEnvironmentAndroid": "Android 域（toybox 提权 shell）",
-      "terminalEnvironmentHint": "切换后 exec 命令走对应通道；LLM 也可用 config \"terminal set android|linux\" 切换。"
+      "terminalEnvironmentHint": "切换后 exec 命令走对应通道；LLM 也可用 config \"terminal set android|linux\" 切换。",
+      "delete": "删除"
     },
     "skill": {
       "title": "技能",
@@ -2147,6 +2148,7 @@
     "conversationList": "会话列表",
     "untitledConversation": "未命名会话",
     "mainConversationPinned": "系统通知会话始终置顶",
+    "defaultDepartment": "默认部门",
     "recentConversations": "最近会话",
     "revealConversationSection": "展开所在分组",
     "pinnedConversations": "置顶",
@@ -2418,6 +2420,7 @@
       "requestTitle": "所有当前委托累计请求步数",
       "tokenTitle": "所有当前委托累计词元",
       "requestCountLabel": "{count}步",
+      "tokenCountLabel": "{value} 词元",
       "emptyTitle": "当前没有运行中的监控项",
       "viewRunningTitle": "查看运行中：{summary}"
     },

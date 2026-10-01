@@ -884,7 +884,8 @@
       "terminalEnvironmentTitle": "Terminal environment",
       "terminalEnvironmentLinux": "Linux domain (proot sandbox)",
       "terminalEnvironmentAndroid": "Android domain (toybox privileged shell)",
-      "terminalEnvironmentHint": "exec commands route to the selected channel; LLM can switch via config \"terminal set android|linux\"."
+      "terminalEnvironmentHint": "exec commands route to the selected channel; LLM can switch via config \"terminal set android|linux\".",
+      "delete": "Delete"
     },
     "skill": {
       "title": "Skills",
@@ -2016,6 +2017,7 @@
     "conversationList": "Conversation List",
     "untitledConversation": "Untitled",
     "mainConversationPinned": "System notification conversation is always pinned",
+    "defaultDepartment": "Default Department",
     "recentConversations": "Recent",
     "revealConversationSection": "Reveal group",
     "pinnedConversations": "Pinned",
@@ -2440,6 +2442,7 @@
       "requestTitle": "Total request steps of current delegates",
       "tokenTitle": "Total tokens of current delegates",
       "requestCountLabel": "{count} steps",
+      "tokenCountLabel": "{value} tokens",
       "emptyTitle": "No running monitor items",
       "viewRunningTitle": "View running: {summary}"
     },
