@@ -327,20 +327,31 @@ async fn mcp_oauth_start_login(
             ActiveOAuthSession {
                 _server_id: server_id.to_string(),
                 status: "authorizing".to_string(),
-                message: "浏览器已打开，等待授权完成...".to_string(),
+                message: if cfg!(target_os = "android") {
+                    "请在系统浏览器中打开授权链接完成登录".to_string()
+                } else {
+                    "浏览器已打开，等待授权完成...".to_string()
+                },
                 auth_url: auth_url.clone(),
                 cancel_flag: cancel_flag.clone(),
             },
         );
     }
 
-    // 打开系统浏览器
+    // 打开系统浏览器：webbrowser crate 仅桌面可用，Android 无桌面浏览器句柄，
+    // 授权链接随会话状态返回给前端（authUrl），由用户在系统浏览器中打开。
+    #[cfg(not(target_os = "android"))]
     if let Err(err) = webbrowser::open(&auth_url) {
         runtime_log_warn(format!(
             "[MCP OAuth] 尝试用 webbrowser 打开授权页失败: {}，请手动在浏览器中访问: {}",
             err, auth_url
         ));
     }
+    #[cfg(target_os = "android")]
+    runtime_log_info(format!(
+        "[MCP OAuth] 授权链接已生成，请在系统浏览器中打开完成登录: {}",
+        auth_url
+    ));
 
     runtime_log_info(format!(
         "[MCP OAuth] 开始授权 server_id={} redirect_uri={}",
