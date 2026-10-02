@@ -266,10 +266,13 @@ async fn mcp_oauth_start_login(
     let challenge = match mcp_oauth_get_cached_challenge(server_id) {
         Some(c) if !c.is_empty() => Some(c),
         _ => {
-            let client = reqwest::Client::builder()
-                .timeout(Duration::from_secs(10))
-                .build()
-                .ok();
+            let mut client_builder = reqwest::Client::builder()
+                .timeout(Duration::from_secs(10));
+            #[cfg(target_os = "android")]
+            {
+                client_builder = android_workspace_apply_static_webpki_roots(client_builder)?;
+            }
+            let client = client_builder.build().ok();
             if let Some(client) = client {
                 if let Ok(resp) = client.get(&server_url).send().await {
                     if resp.status().as_u16() == 401 {
