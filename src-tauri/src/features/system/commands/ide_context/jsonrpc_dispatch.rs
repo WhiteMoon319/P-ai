@@ -721,7 +721,7 @@ async fn git_panel_dispatch(
             let input = ide_chat_parse_param_field::<GitPanelWorkspaceRepoInput>(request.params, "input")?;
             let workspace_path = git_panel_validate_path(&input.workspace_path)?;
             let repo_root = git_panel_validate_path(&input.repo_root)?;
-            git_panel_history_remember(state, &workspace_path, &repo_root).await;
+            git_panel_history_remember(state, &workspace_path, &repo_root);
             Ok(Value::Null)
         }
         "git_panel_status" => {
