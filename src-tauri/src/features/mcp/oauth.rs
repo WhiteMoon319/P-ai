@@ -374,7 +374,7 @@ async fn mcp_oauth_run_callback_listener(
     mut oauth_state: OAuthState,
     cancel_flag: Arc<AtomicBool>,
 ) {
-    let started = Instant::now();
+    let started = std::time::Instant::now();
     let timeout = Duration::from_secs(MCP_OAUTH_TIMEOUT_SECS);
 
     loop {
