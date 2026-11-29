@@ -65,6 +65,7 @@
               <span class="text-caption opacity-70">
                 {{ oauthStatus?.message || (draft.hasOauthToken ? t('config.mcp.oauthAuthorized') : t('config.mcp.statusAuthRequired')) }}
               </span>
+              <span v-if="oauthLinkHint" class="text-caption text-primary">{{ oauthLinkHint }}</span>
             </div>
           </div>
 
@@ -73,6 +74,14 @@
             <template v-if="oauthStatus?.status === 'authorizing'">
               <span class="loading loading-spinner loading-xs text-primary"></span>
               <span class="text-xs opacity-80">{{ t('config.mcp.oauthLoggingIn') }}</span>
+              <template v-if="oauthStatus?.authUrl">
+                <button type="button" class="btn btn-xs btn-outline" @click="copyOAuthLink">
+                  {{ t('config.mcp.oauthCopyLink') }}
+                </button>
+                <button type="button" class="btn btn-xs btn-ghost" @click="openOAuthLink">
+                  {{ t('config.mcp.oauthOpenLink') }}
+                </button>
+              </template>
               <button
                 type="button"
                 class="btn btn-xs btn-ghost text-error ml-1"
@@ -169,14 +178,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, watch } from "vue";
+import { computed, reactive, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { KeyRound } from "@lucide/vue";
 import type { McpOAuthStatusResult, McpServerConfig, McpToolDescriptor } from "../../../../../types/app";
 import McpToolList from "./McpToolList.vue";
 import { renameFirstMcpServerMember } from "../../../utils/mcp-definition";
+import { openTransportExternalUrl } from "../../../../../services/tauri-api";
 
 const { t } = useI18n();
+
+/** 授权链接的手动兜底提示：手机端无法直接唤起系统浏览器时，引导复制链接打开。 */
+const oauthLinkHint = ref("");
 
 type McpServerView = McpServerConfig & {
   toolItems: McpToolDescriptor[];
@@ -220,6 +233,25 @@ watch(
   },
   { deep: true },
 );
+
+async function copyOAuthLink() {
+  const url = String(props.oauthStatus?.authUrl || "").trim();
+  if (!url) return;
+  try {
+    await navigator.clipboard.writeText(url);
+    oauthLinkHint.value = t("config.mcp.oauthLinkCopied");
+  } catch {
+    oauthLinkHint.value = t("config.mcp.oauthLinkCopyFailed");
+  }
+}
+
+async function openOAuthLink() {
+  const url = String(props.oauthStatus?.authUrl || "").trim();
+  if (!url) return;
+  // 桌面走系统浏览器；手机端没有外部浏览器句柄，退回提示复制链接。
+  const opened = await openTransportExternalUrl(url).catch(() => false);
+  oauthLinkHint.value = opened ? "" : t("config.mcp.oauthLinkOpenUnsupported");
+}
 
 function inferTransport(obj: Record<string, unknown>): string {
   const transport = String(obj.transport ?? obj.type ?? "").toLowerCase();
