@@ -2684,7 +2684,6 @@ scope = "global"
         seed_app(&root);
         // 默认 linux
         let get_initial = run_command_with_paths(
-            root.clone(),
             root.join("app_config.toml"),
             root.join("config_mark"),
             root.join("llm-workspace"),
@@ -2695,7 +2694,6 @@ scope = "global"
 
         // 切到 android
         run_command_with_paths(
-            root.clone(),
             root.join("app_config.toml"),
             root.join("config_mark"),
             root.join("llm-workspace"),
@@ -2704,7 +2702,6 @@ scope = "global"
         .expect("terminal set android");
 
         let get_after = run_command_with_paths(
-            root.clone(),
             root.join("app_config.toml"),
             root.join("config_mark"),
             root.join("llm-workspace"),
@@ -2715,7 +2712,6 @@ scope = "global"
 
         // 非法值拒绝
         let err = run_command_with_paths(
-            root.clone(),
             root.join("app_config.toml"),
             root.join("config_mark"),
             root.join("llm-workspace"),

@@ -250,6 +250,8 @@
             ],
             api_providers: Vec::new(),
             tool_review_api_config_id: None,
+            device_control: DeviceControlConfig::default(),
+            terminal_environment: default_terminal_environment(),
         };
         normalize_app_config(&mut cfg);
         assert_eq!(cfg.record_hotkey, "");
@@ -359,6 +361,8 @@
             ],
             api_providers: Vec::new(),
             tool_review_api_config_id: None,
+            device_control: DeviceControlConfig::default(),
+            terminal_environment: default_terminal_environment(),
         };
         normalize_app_config(&mut cfg);
         assert_eq!(cfg.selected_api_config_id, "edit-b::edit-b-model-default".to_string());

@@ -1,4 +1,4 @@
-use easy_call_ai::pai_config_tool;
+use easy_call_ai_lib::pai_config_tool;
 
 fn main() {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
